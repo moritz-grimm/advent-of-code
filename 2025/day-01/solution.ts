@@ -1,33 +1,17 @@
 import { readFileSync } from "node:fs";
-import { createLogger } from "utils/logger";
 
 function solvePart1(input: string): number {
     const start = performance.now();
-    const logger = createLogger(false);
     let count = 0;
     let dial = 50;
     const instructions = parseInput(input);
 
     for (const instruction of instructions) {
         if (instruction.dir === "R") {
-            logger.log("Spinning Right");
-            logger.log("Instruction Value: " + instruction.value);
-            logger.log("Dial before 'R': " + dial);
-
             dial = (dial + instruction.value) % 100;
-
-            logger.log("Dial after 'R': " + dial);
         } else {
-            logger.log("Spinning Left");
-            logger.log("Instruction Value: " + instruction.value);
-            logger.log("Dial before 'L': " + dial);
-
             dial = (dial - instruction.value + 100) % 100;
-
-            logger.log("Dial after 'L': " + dial);
         }
-
-        logger.log();
 
         if (dial === 0) {
             count++;
@@ -42,18 +26,12 @@ function solvePart1(input: string): number {
 
 function solvePart2(input: string): number {
     const start = performance.now();
-    const logger = createLogger(false);
     let count = 0;
     let dial = 50;
     const instructions = parseInput(input);
 
-    logger.log("Count before: " + count);
     for (const instruction of instructions) {
         if (instruction.dir === "R") {
-            logger.log("Spinning Right");
-            logger.log("Instruction Value: " + instruction.value);
-            logger.log("Dial before 'R': " + dial);
-
             for (let i = 0; i < instruction.value; i++) {
                 dial += 1;
 
@@ -65,14 +43,7 @@ function solvePart2(input: string): number {
                     count++;
                 }
             }
-
-
-            logger.log("Dial after 'R': " + dial);
         } else {
-            logger.log("Spinning Left");
-            logger.log("Instruction Value: " + instruction.value);
-            logger.log("Dial before 'L': " + dial);
-
             for (let i = 0; i < instruction.value; i++) {
                 dial -= 1;
 
@@ -84,12 +55,7 @@ function solvePart2(input: string): number {
                     count++;
                 }
             }
-
-            logger.log("Dial after 'L': " + dial);
         }
-
-        logger.log("Count after: " + count);
-        logger.log();
     }
 
     const end = performance.now();

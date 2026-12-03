@@ -1,5 +1,4 @@
 import { readFileSync } from "node:fs";
-import { createLogger } from "utils/logger";
 
 function solvePart1(input: string): number {
     const start = performance.now();
@@ -76,7 +75,6 @@ function solvePart2(input: string): number {
     const start = performance.now();
     const numRanges = parseInput(input);
     let invalidIdSum = 0;
-    const logger = createLogger(false);
 
     for (const numRange of numRanges) {
         for (let currentNum = Number(numRange.start); currentNum <= Number(numRange.end); currentNum++) {
@@ -91,9 +89,6 @@ function solvePart2(input: string): number {
 
                 if (numStr.length % pattern.length === 0 && patternRegex.test(numStr)) {
                     invalidIdSum += currentNum;
-                    logger.log("Current Number: " + currentNum);
-                    logger.log("Detected Pattern: " + pattern);
-                    logger.log(`Invalid ID found: ${currentNum}`);
                     break;
                 }
 
