@@ -1,7 +1,6 @@
-import { readFileSync } from "node:fs";
+import { readInput, timed } from "../../utils";
 
 function solvePart1(input: string): number {
-    const start = performance.now();
     const inputArray = parseInput(input);
     let joltageSum = 0;
 
@@ -26,14 +25,10 @@ function solvePart1(input: string): number {
         joltageSum += biggestNum;
     }
 
-    const end = performance.now();
-    console.log(`Runtime Part 1: ${(end - start).toFixed(2)} ms`);
-
     return joltageSum;
 }
 
 function solvePart2(input: string): bigint {
-    const start = performance.now();
     const inputArray = parseInput(input);
     let joltageSum = 0n;
 
@@ -43,9 +38,6 @@ function solvePart2(input: string): bigint {
         const maxNumber = getMaxNumber(num, digitsToRemove);
         joltageSum += maxNumber;
     }
-
-    const end = performance.now();
-    console.log(`Runtime Part 2: ${(end - start).toFixed(2)} ms`);
 
     return joltageSum;
 }
@@ -76,7 +68,7 @@ function getMaxNumber(num: bigint, digitsToRemove: number): bigint {
     return num;
 }
 
-const input = readFileSync("./input.txt", "utf-8");
-console.log(solvePart1(input));
+const input = await readInput(2025, 3);
+console.log(`Result Part 1: ${timed("Part 1", () => solvePart1(input))}`);
 console.log();
-console.log(solvePart2(input));
+console.log(`Result Part 2: ${timed("Part 2", () => solvePart2(input))}`);

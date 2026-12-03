@@ -1,7 +1,6 @@
-import { readFileSync } from "node:fs";
+import { readInput, timed } from "../../utils";
 
 function solvePart1(input: string): number {
-    const start = performance.now();
     const [ranges, ingredients] = parsePart1Input(input);
     const freshIngredients: number[] = [];
 
@@ -13,14 +12,10 @@ function solvePart1(input: string): number {
         }
     }
 
-    const end = performance.now();
-    console.log(`Runtime Part 2: ${end - start} ms`);
-
     return freshIngredients.length;
 }
 
 function solvePart2(input: string): number {
-    const start = performance.now();
     const numRanges = parsePart2Input(input);
     const merged: { start: number, end: number }[] = [];
     let ingredientCount = 0;
@@ -44,9 +39,6 @@ function solvePart2(input: string): number {
     merged.forEach(element => {
         ingredientCount += element.end - element.start + 1;
     });
-
-    const end = performance.now();
-    console.log(`Runtime Part 2: ${end - start} ms`);
 
     return ingredientCount;
 }
@@ -84,7 +76,7 @@ function parsePart2Input(input: string): { start: number; end: number; }[] {
     });
 }
 
-const input = readFileSync("input.txt", "utf-8");
-console.log("Result Part 1: " + solvePart1(input));
+const input = await readInput(2025, 5);
+console.log(`Result Part 1: ${timed("Part 1", () => solvePart1(input))}`);
 console.log();
-console.log("Result Part 2: " + solvePart2(input));
+console.log(`Result Part 2: ${timed("Part 2", () => solvePart2(input))}`);

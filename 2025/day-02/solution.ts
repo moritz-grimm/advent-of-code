@@ -1,7 +1,6 @@
-import { readFileSync } from "node:fs";
+import { readInput, timed } from "../../utils";
 
 function solvePart1(input: string): number {
-    const start = performance.now();
     const numRanges = parseInput(input);
     let idSum = 0;
 
@@ -22,9 +21,6 @@ function solvePart1(input: string): number {
         }
     }
 
-    const end = performance.now();
-    console.log(`Runtime Part 1: ${end - start} ms`);
-
     return idSum;
 }
 
@@ -34,7 +30,6 @@ For anyone interested, this is around 500ms faster than my other solution.
 
 ```
 function solvePart2(input: string) {
-    const start = performance.now();
     let invalidIdSum = 0;
     const numRanges = parseInput(input);
 
@@ -46,9 +41,6 @@ function solvePart2(input: string) {
         }
 
     }
-
-    const end = performance.now();
-    console.log(`Runtime Part 2: ${end - start} ms`);
 
     return invalidIdSum;
 }
@@ -67,12 +59,11 @@ function hasRepeatingPattern(str) {
     return false;
 }
 
-const input = readFileSync("input.txt", "utf-8");
-console.log("Result Part 2: " + solvePart2(input));
+const input = await readInput(2025, 2);
+console.log(`Result Part 2: ${timed("Part 2", () => solvePart2(input))}`);
 ```
  */
 function solvePart2(input: string): number {
-    const start = performance.now();
     const numRanges = parseInput(input);
     let invalidIdSum = 0;
 
@@ -96,9 +87,6 @@ function solvePart2(input: string): number {
             }
         }
     }
-
-    const end = performance.now();
-    console.log(`Runtime Part 2: ${end - start} ms`);
 
     return invalidIdSum;
 }
@@ -126,7 +114,7 @@ function getNumRange(start: string, end: string): string[] {
     return numbers;
 }
 
-const input = readFileSync("input.txt", "utf-8");
-console.log("Result Part 1:" + solvePart1(input));
+const input = await readInput(2025, 2);
+console.log(`Result Part 1: ${timed("Part 1", () => solvePart1(input))}`);
 console.log();
-console.log("Result Part 2: " + solvePart2(input));
+console.log(`Result Part 2: ${timed("Part 2", () => solvePart2(input))}`);

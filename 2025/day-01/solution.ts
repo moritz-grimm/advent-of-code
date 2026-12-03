@@ -1,7 +1,6 @@
-import { readFileSync } from "node:fs";
+import { readInput, timed } from "../../utils";
 
 function solvePart1(input: string): number {
-    const start = performance.now();
     let count = 0;
     let dial = 50;
     const instructions = parseInput(input);
@@ -18,14 +17,10 @@ function solvePart1(input: string): number {
         }
     }
 
-    const end = performance.now();
-    console.log(`Runtime Part 1: ${(end - start).toFixed(2)} ms`);
-
     return count;
 }
 
 function solvePart2(input: string): number {
-    const start = performance.now();
     let count = 0;
     let dial = 50;
     const instructions = parseInput(input);
@@ -58,9 +53,6 @@ function solvePart2(input: string): number {
         }
     }
 
-    const end = performance.now();
-    console.log(`Runtime Part 2: ${(end - start).toFixed(2)} ms`);
-
     return count;
 }
 
@@ -75,7 +67,7 @@ function parseInput(input: string): { dir: string, value: number }[] {
         });
 }
 
-const input = readFileSync("input.txt", "utf-8");
-console.log("Result Part 1: " + solvePart1(input));
+const input = await readInput(2025, 1);
+console.log(`Result Part 1: ${timed("Part 1", () => solvePart1(input))}`);
 console.log();
-console.log("Result Part 2: " + solvePart2(input));
+console.log(`Result Part 2: ${timed("Part 2", () => solvePart2(input))}`);
